@@ -1,0 +1,136 @@
+# QuantTrader 默认配置文件
+
+# 应用程序设置
+app:
+  name: "QuantTrader"
+  version: "1.0.0"
+  language: "zh_CN"
+  theme: "dark"
+  
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  file:
+    enabled: true
+    path: "logs/quanttrader.log"
+    max_size: 10485760  # 10MB
+    backup_count: 5
+  console:
+    enabled: true
+    colorize: true
+
+# 数据库配置
+database:
+  # 开发环境使用SQLite
+  type: "sqlite"
+  sqlite:
+    path: "data/quanttrader.db"
+  # 生产环境使用PostgreSQL
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "quanttrader"
+    username: "postgres"
+    password: ""
+    
+# 数据源配置
+data_sources:
+  default: "akshare"
+  # Tushare配置
+  tushare:
+    enabled: true
+    token: ""  # 在.env文件中配置
+    timeout: 30
+  # AKShare配置
+  akshare:
+    enabled: true
+    timeout: 30
+  # 新浪行情
+  sina:
+    enabled: true
+    interval: 3  # 刷新间隔(秒)
+
+# 回测配置
+backtest:
+  default_capital: 1000000
+  commission:
+    stock: 0.0003  # 股票手续费率 0.03%
+    future: 0.00005  # 期货手续费率
+  slippage:
+    stock: 0.0001  # 股票滑点
+    future: 1  # 期货滑点(跳数)
+  margin_rate: 1.0  # 保证金比例(股票为1)
+
+# 交易配置
+trading:
+  # 模拟交易
+  simulation:
+    enabled: true
+    initial_capital: 1000000
+  # CTP期货接口
+  ctp:
+    enabled: false
+    broker_id: ""
+    user_id: ""
+    password: ""
+    app_id: ""
+    auth_code: ""
+    td_address: ""
+    md_address: ""
+
+# 风险管理配置
+risk:
+  # 仓位限制
+  position:
+    max_single_stock: 0.1  # 单只股票最大仓位 10%
+    max_total: 0.8  # 总仓位上限 80%
+    max_industry: 0.3  # 单个行业最大仓位 30%
+  # 止损设置
+  stop_loss:
+    enabled: true
+    default_rate: 0.05  # 默认止损比例 5%
+  # 日亏损限制
+  daily_loss_limit:
+    enabled: true
+    rate: 0.03  # 日亏损限制 3%
+
+# 界面配置
+ui:
+  # 主窗口
+  main_window:
+    width: 1400
+    height: 900
+    min_width: 1200
+    min_height: 700
+  # K线图表
+  chart:
+    candle_width: 8
+    show_volume: true
+    show_ma: true
+    ma_periods: [5, 10, 20, 60]
+    colors:
+      up: "#FF5252"
+      down: "#4CAF50"
+      background: "#1E1E1E"
+      grid: "#333333"
+  # 自动保存
+  auto_save:
+    enabled: true
+    interval: 300  # 5分钟
+
+# 通知配置
+notification:
+  # 邮件通知
+  email:
+    enabled: false
+    smtp_server: ""
+    smtp_port: 587
+    username: ""
+    password: ""
+    recipients: []
+  # 微信通知
+  wechat:
+    enabled: false
+    webhook_url: ""
